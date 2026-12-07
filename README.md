@@ -1,6 +1,34 @@
-# PROJECT SHAULA — Local Multimodal AI Companion
+# PROJECT SHAULA — Autonomous Local/Online Multimodal AI Companion
 
-An experimental local AI desktop companion combining speech-to-text (STT), text-to-speech (TTS) with OS speech fallback, local multimodal/LLM inference via drop-in models, and optional browser/web-chat bridge routing.
+An experimental, proactive AI desktop companion that combines local speech-to-text (STT), neural text-to-speech (TTS) with OS speech fallback, drop-in local multimodal/LLM inference, and optional browser/web-chat bridge routing. Unlike passive chatbots that only sit idle waiting for a prompt, Project Shaula runs autonomously—observing screen context and activity to proactively initiate conversations and comment on what you are doing—while giving you full freedom to run 100% free locally, route through existing web sessions, or plug in paid APIs.
+
+## Why Project Shaula? & How It Works
+
+Most local AI interfaces are passive wrappers: you type a message, wait for a reply, and nothing happens until you speak again. Project Shaula is built around **proactive presence** and **hybrid routing**:
+
+* **Autonomous Vision & Screen Awareness:** Background monitoring (`activity_monitor.sh`) and multimodal vision-language support (`Qwen3-VL-2B-Instruct` or compatible `mmproj` GGUFs) let the companion see active context on your desktop and naturally chime in with spontaneous comments, reactions, or reminders without needing a manual prompt.
+* **Run Free, Local, or Online—Your Choice:** Switch seamlessly between zero-cost offline execution (`llama-server` with local GGUF weights), zero-cost web-chat sessions via experimental Tampermonkey browser bridges, or any OpenAI-compatible local/paid endpoint.
+* **Full Voice-to-Voice Loop:** Speak naturally via the local `faster-whisper` STT server and receive spoken replies through `kokoro-onnx` neural voices—with automatic fallback to system speech synthesis (`speech-dispatcher` / `espeak-ng`) so voice output always works out of the box.
+* **Persistent Memory & Scheduling:** Built-in local JSON state tracks conversation context, live time awareness, and scheduled alarms/events on your machine without locking your data into a cloud database.
+
+### System Architecture
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        AI.html (Desktop Companion UI)                   │   [use launch.sh to start]
+└───────────────────┬─────────────────────────────────┬───────────────────┘
+                    │                                 │
+        ┌───────────▼───────────┐         ┌───────────▼───────────┐
+        │   stt_server.py       │         │     app_host.py       │
+        │ (faster-whisper STT)  │         │ (Orchestrator & TTS)  │
+        └───────────────────────┘         └─────┬─────┬─────┬─────┘
+                                                │     │     │
+                 ┌──────────────────────────────┘     │     └─────────────────────────┐
+                 ▼                                    ▼                               ▼
+     ┌───────────────────────┐            ┌───────────────────────┐       ┌───────────────────────┐
+     │  llama-server (Local) │            │  Kokoro / OS Speech   │       │  Optional Web Bridges │
+     │  GGUF + Vision (mmproj)│           │  (Neural TTS Output)  │       │  (Brave Tampermonkey) │
+     └───────────────────────┘            └───────────────────────┘       |     / google API      |
+                                                                          └───────────────────────┘
 
 ## Quick Start
 1. Make setup and launch scripts executable and run the installer:
