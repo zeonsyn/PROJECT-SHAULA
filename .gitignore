@@ -1,0 +1,26 @@
+# Virtual environments, tooling & Python caches
+.venv/
+.agent/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Downloaded models, weights, voices & binaries
+models/
+bin/
+voices/*.safetensors
+*.gguf
+*.onnx
+*.bin
+*.so
+
+# Third-party cloned repos
+Deepseek-API/
+qwen-web-proxy/
+
+# Personal memory, schedules & browser state
+.browser-profile/
+alarms_events.json
+*_memory_*.json
+.burner_profiles.json
+.env
