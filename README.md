@@ -13,11 +13,13 @@ Most local AI interfaces are passive wrappers: you type a message, wait for a re
 
 ### System Architecture
 
-AI.html (Companion UI)  <──►  app_host.py (Orchestrator & TTS)
-                                ├── stt_server.py (faster-whisper STT)
-                                ├── llama-server (Local GGUF / mmproj)
-                                ├── Kokoro / OS Speech (Voice Output)
-                                └── Web Bridges / API (Qwen, DeepSeek, etc.)
+```text
+AI.html (Companion UI) <──► app_host.py (Orchestrator & TTS)
+                               ├── stt_server.py (faster-whisper STT)
+                               ├── llama-server (Local GGUF / mmproj)
+                               ├── Kokoro / OS Speech (Voice Output)
+                               └── Web Bridges / API (Qwen, DeepSeek, etc.)
+```
 
 ## Quick Start
 1. Make setup and launch scripts executable and run the installer:
