@@ -1,4 +1,4 @@
-# PROJECT SHAULA — Autonomous Local/Online Multimodal AI Companion
+# PROJECT SHAULA — Autonomous Local/Online Multimodal AI bot
 
 An experimental, proactive AI desktop companion that combines local speech-to-text (STT), neural text-to-speech (TTS) with OS speech fallback, drop-in local multimodal/LLM inference, and optional browser/web-chat bridge routing. Unlike passive chatbots that only sit idle waiting for a prompt, Project Shaula runs autonomously—observing screen context and activity to proactively initiate conversations and comment on what you are doing—while giving you full freedom to run 100% free locally, route through existing web sessions, or plug in paid APIs.
 
